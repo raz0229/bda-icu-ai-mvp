@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Patient {{ patient_id }} | BDA ICU AI MVP{% endblock %}
+{% block content %}
+<section class="patient-layout">
+  <div class="panel patient-main">
+    <div class="panel-header">
+      <h2 id="patient-name">Patient {{ patient_id }}</h2>
+      <a href="/">Back to dashboard</a>
+    </div>
+    <div id="patient-profile" class="profile-grid"></div>
+    <h3>Recent vitals</h3>
+    <div class="table-wrap"><table id="vitals-table"><thead><tr><th>Time</th><th>HR</th><th>SpO2</th><th>BP</th><th>Temp</th><th>RR</th><th>Glucose</th><th>Risk</th></tr></thead><tbody></tbody></table></div>
+  </div>
+  <aside class="panel consult-panel">
+    <h2>AI Clinical Support</h2>
+    <p class="muted">Enter symptoms. The supervisor routes through history, triage, RAG, risk scoring, and suggestion agents.</p>
+    <textarea id="symptoms" placeholder="Example: chest pain, shortness of breath, sweating"></textarea>
+    <button id="consult-btn">Run Multi-agent Consult</button>
+    <div id="consult-output"></div>
+  </aside>
+</section>
+
+<section class="panel">
+  <h2>Alerts and consult history</h2>
+  <div id="history-list"></div>
+</section>
+<script>window.PATIENT_ID = "{{ patient_id }}";</script>
+<script src="{{ url_for('static', filename='js/patient.js') }}"></script>
+{% endblock %}

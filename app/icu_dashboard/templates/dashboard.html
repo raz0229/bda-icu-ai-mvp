@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Doctor Dashboard | BDA ICU AI MVP{% endblock %}
+{% block content %}
+<section class="hero-card">
+  <div>
+    <h2>Live ICU-style Doctor Dashboard</h2>
+    <p>Patient vitals are produced into Kafka, scored by PySpark, stored in MongoDB, and displayed here in near real time.</p>
+  </div>
+  <button id="seed-btn">Re-seed Demo Patients</button>
+</section>
+
+<section class="grid metrics-grid">
+  <div class="metric-card"><span>Total Patients</span><strong id="metric-patients">0</strong></div>
+  <div class="metric-card"><span>Critical</span><strong id="metric-critical">0</strong></div>
+  <div class="metric-card"><span>Watch</span><strong id="metric-watch">0</strong></div>
+  <div class="metric-card"><span>Active Alerts</span><strong id="metric-alerts">0</strong></div>
+</section>
+
+<section class="panel">
+  <div class="panel-header">
+    <h2>Patients</h2>
+    <span id="last-updated">Loading...</span>
+  </div>
+  <div id="patients-grid" class="patients-grid"></div>
+</section>
+
+<section class="panel">
+  <div class="panel-header"><h2>Active Alerts</h2></div>
+  <div id="alerts-list" class="alerts-list"></div>
+</section>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}
